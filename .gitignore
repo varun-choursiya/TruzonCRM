@@ -27,3 +27,4 @@ apps/mobile/.env
 # Local uploaded files & logs
 apps/api/storage/
 *.log
+.neon
