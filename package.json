@@ -1,0 +1,10 @@
+{
+  "name": "truzon-solar-crm",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev:web": "pnpm --filter @truzon/web dev",
+    "build:web": "pnpm --filter @truzon/web build",
+    "test:web": "pnpm --filter @truzon/web test"
+  }
+}

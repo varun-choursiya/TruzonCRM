@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: truzon-solarcrm-api
+    runtime: python
+    plan: free
+    rootDir: apps/api
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: DEFAULT_ORGANIZATION_NAME
+        value: Truzon Solar
+      - key: DEFAULT_ORGANIZATION_SLUG
+        value: truzon-solar
+      - key: SEED_OWNER_NAME
+        value: Truzon Owner
+      - key: SEED_OWNER_EMAIL
+        sync: false
+      - key: SEED_OWNER_PHONE
+        sync: false
+      - key: SEED_OWNER_PASSWORD
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
